@@ -1,0 +1,5 @@
+# Eclipse 빌드 결과
+build/
+
+# 포스터 이미지 (저작권 때문에 GitHub에 올리지 않는다)
+src/main/webapp/images/

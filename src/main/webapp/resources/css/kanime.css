@@ -1,0 +1,1257 @@
+@charset "UTF-8";
+
+/* =====================================================
+   Kanime 화면 꾸밈 (각 화면의 <section> 안에 들어가는 내용)
+   화면 제목, 입력 폼(회원가입·로그인), 검색·필터, 애니 목록, 애니 상세·댓글, 내 정보, 공지
+   공통 배치(header · section · footer)는 layout.css에 있다
+   ===================================================== */
+
+/* 화면 제목 : 기존 사이트처럼 왼쪽에 빨간 줄 */
+.page-title {
+	font-size: 22px;
+	margin-bottom: 20px;
+	padding-left: 10px;
+	border-left: 4px solid #e50914;
+}
+
+/* ---------- 입력 폼 (회원가입·로그인) ---------- */
+.form-box {
+	max-width: 400px;
+	margin: 20px auto;
+	padding: 36px 28px;
+	background-color: #1e1e1e;
+	border: 1px solid #333333;
+	border-radius: 12px;
+}
+
+.form-box h2 {
+	font-size: 22px;
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.form-box label {
+	display: block;
+	margin: 14px 0 6px;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+.form-box input[type="text"],
+.form-box input[type="password"] {
+	width: 100%;
+	padding: 10px 14px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	color: #ffffff;
+	font-size: 14px;
+}
+
+.form-box input[type="text"]:focus,
+.form-box input[type="password"]:focus {
+	outline: none;
+	border-color: #e50914;     /* 입력 중인 칸은 빨간 테두리 */
+}
+
+/* 입력 오류 안내 문구 */
+.error-msg {
+	color: #ff5a5a;
+	font-size: 13px;
+	text-align: center;
+	margin-bottom: 10px;
+}
+
+/* 개인정보 동의 안내 상자 */
+.consent-box {
+	margin-top: 20px;
+	padding: 14px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.7;
+	color: #aaaaaa;
+}
+
+.consent-box strong {
+	color: #ffffff;
+}
+
+.form-box .check-label {
+	margin: 12px 0 0;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+/* 빨간 버튼 */
+.btn-primary {
+	width: 100%;
+	padding: 12px;
+	background-color: #e50914;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.btn-primary:hover {
+	background-color: #b20710;
+}
+
+/* 폼 안의 버튼은 위 칸과 띄운다 */
+.form-box .btn-primary {
+	margin-top: 24px;
+}
+
+/* 폼 아래 안내 링크 (예: 회원가입으로 가기) */
+.form-link {
+	margin-top: 18px;
+	text-align: center;
+	font-size: 13px;
+	color: #888888;
+}
+
+.form-link a {
+	margin-left: 6px;
+	color: #e50914;
+}
+
+/* ---------- 검색·필터 (애니 목록 위 한 줄) ---------- */
+.search-form {
+	display: flex;          /* 검색창, 장르·등급 선택칸, 버튼을 가로 한 줄로 */
+	flex-wrap: wrap;        /* 화면이 좁으면 다음 줄로 내린다 */
+	gap: 8px;
+	margin-bottom: 24px;
+}
+
+.search-form input[type="text"],
+.search-form select {
+	padding: 10px 14px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.search-form input[type="text"] {
+	width: 320px;
+	max-width: 100%;
+}
+
+.search-form input[type="text"]:focus,
+.search-form select:focus {
+	outline: none;
+	border-color: #e50914;     /* 입력 중인 칸은 빨간 테두리 */
+}
+
+/* 검색 버튼 (빨간 버튼) */
+.btn-search {
+	padding: 10px 20px;
+	background-color: #e50914;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.btn-search:hover {
+	background-color: #b20710;
+}
+
+/* ---------- 애니 목록 (카드) ---------- */
+/* 카드 너비는 최소 160px, 화면 너비에 맞춰 한 줄에 들어가는 칸 수가 자동으로 정해진다 */
+.anime-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 24px 14px;
+}
+
+.anime-card {
+	display: block;
+	transition: transform 0.2s;
+}
+
+.anime-card:hover {
+	transform: translateY(-3px);     /* 마우스를 올리면 살짝 위로 */
+}
+
+/* 포스터 자리 (가로:세로 = 2:3) */
+.poster {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	margin-bottom: 8px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 포스터 이미지는 자리 표시 위에 겹쳐서 꽉 채운다 */
+.poster-img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 2;
+}
+
+/* 포스터가 없을 때 보이는 'POSTER 2:3' */
+.poster-placeholder {
+	z-index: 1;
+	text-align: center;
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 1.5;
+	letter-spacing: 1px;
+	color: #777777;
+}
+
+.anime-title {
+	font-size: 14px;
+	font-weight: bold;
+	line-height: 1.3;
+	text-align: center;
+	color: #e5e5e5;
+	word-break: keep-all;
+}
+
+/* 제목 옆 댓글 수 (기존 사이트처럼 빨간 글씨) */
+.comment-count {
+	margin-left: 4px;
+	font-size: 0.92em;
+	color: #e50914;
+	white-space: nowrap;
+}
+
+.anime-grade {
+	margin-top: 4px;
+	text-align: center;
+	font-size: 13px;
+	color: #aaaaaa;
+}
+
+/* ---------- 애니 상세 ---------- */
+/* 뒤로 가기 버튼 (상단 메뉴 버튼과 같은 모양) */
+.btn-back {
+	margin-bottom: 20px;
+	padding: 8px 14px;
+	background-color: transparent;
+	border: 1px solid #333333;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 13px;
+	color: #aaaaaa;
+	cursor: pointer;
+}
+
+.btn-back:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 포스터(왼쪽)와 정보(오른쪽)를 가로로 놓는다. 화면이 좁으면 정보가 아래로 내려간다 */
+.detail {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 30px;
+	align-items: flex-start;
+	margin-bottom: 40px;
+}
+
+.detail-poster {
+	width: 260px;
+	flex-shrink: 0;
+}
+
+.detail-info {
+	flex: 1;
+	min-width: 260px;
+}
+
+.detail-title {
+	font-size: 26px;
+	line-height: 1.3;
+	margin-bottom: 10px;
+	word-break: keep-all;
+}
+
+/* 제목 옆 등급 (빨간 네모) */
+.detail-grade {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 10px;
+	background-color: #e50914;
+	border-radius: 4px;
+	font-size: 15px;
+	vertical-align: middle;
+}
+
+.detail-genre {
+	color: #aaaaaa;
+	margin-bottom: 24px;
+}
+
+.detail-sub {
+	font-size: 16px;
+	margin: 20px 0 8px;
+	color: #e5e5e5;
+}
+
+.detail-text {
+	line-height: 1.7;
+	color: #cccccc;
+	white-space: pre-line;     /* 줄바꿈이 있으면 그대로 보여 준다 */
+	word-break: keep-all;
+}
+
+/* 댓글 영역 */
+.comment-section {
+	padding-top: 24px;
+	border-top: 1px solid #333333;
+}
+
+/* 댓글 입력칸 (로그인했을 때) : 입력칸 아래 오른쪽에 [등록] 버튼 */
+.comment-form {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
+	margin-bottom: 24px;
+}
+
+.comment-form textarea {
+	width: 100%;
+	padding: 12px 14px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.6;
+	resize: vertical;          /* 세로로만 늘릴 수 있게 */
+}
+
+.comment-form textarea:focus {
+	outline: none;
+	border-color: #e50914;
+}
+
+.comment-form button {
+	padding: 10px 24px;
+	background-color: #e50914;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.comment-form button:hover {
+	background-color: #b20710;
+}
+
+/* 로그인하지 않았을 때 입력칸 대신 보이는 안내 */
+.login-to-comment {
+	margin-bottom: 24px;
+	padding: 20px;
+	text-align: center;
+	background-color: #1e1e1e;
+	border: 1px dashed #333333;
+	border-radius: 8px;
+}
+
+.login-to-comment a {
+	color: #e50914;
+	font-weight: bold;
+}
+
+/* 작성 제한 : 입력칸 위 오른쪽의 '내 댓글 1 / 3' */
+.comment-count {
+	font-size: 12px;
+	color: #888888;
+}
+
+/* 작성 제한 : 한 애니에 댓글 3개를 다 썼을 때 입력칸 대신 보이는 안내 */
+.comment-limit-msg {
+	margin-bottom: 24px;
+	padding: 20px;
+	text-align: center;
+	background-color: #1e1e1e;
+	border: 1px dashed #333333;
+	border-radius: 8px;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+/* 댓글 목록 */
+.comment-list {
+	list-style: none;
+}
+
+.comment-item {
+	padding: 14px 16px;
+	margin-bottom: 10px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 8px;
+}
+
+/* 답글은 왼쪽을 들여 쓰고 배경을 조금 어둡게 */
+.comment-item.reply {
+	margin-left: 40px;
+	background-color: #222222;
+}
+
+/* 작성자와 작성일·좋아요 수를 한 줄에 */
+.comment-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.comment-writer {
+	font-weight: bold;
+	color: #e5e5e5;
+}
+
+.comment-item .comment-content {
+	margin-bottom: 0;
+}
+
+/* 좋아요·싫어요 버튼 (댓글 내용 아래) */
+.comment-likes {
+	display: flex;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.btn-like {
+	padding: 3px 12px;
+	border: 1px solid #444444;
+	border-radius: 12px;
+	font-size: 12px;
+	color: #aaaaaa;
+}
+
+.btn-like:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 내가 누른 버튼은 빨간색 */
+.btn-like.on {
+	color: #e50914;
+	border-color: #e50914;
+	font-weight: bold;
+}
+
+/* 답글 입력칸 : 처음에는 숨기고, [답글]을 누르면 JavaScript가 display를 flex로 바꿔 보여 준다 */
+.reply-form {
+	display: none;
+	margin: 12px 0 0;
+}
+
+/* 댓글 [답글] [수정] [삭제] 버튼 : 줄 오른쪽 끝에 작게 */
+.comment-btns {
+	margin-left: auto;
+}
+
+.comment-btns a,
+.comment-btns button {
+	margin-left: 4px;
+	padding: 3px 9px;
+	background-color: transparent;
+	border: 1px solid #444444;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 12px;
+	color: #aaaaaa;
+	cursor: pointer;
+}
+
+.comment-btns a:hover,
+.comment-btns button:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 댓글 수정 화면 */
+.update-anime {
+	margin-bottom: 14px;
+	color: #aaaaaa;
+}
+
+/* [취소] [저장] 을 가로로 */
+.form-btns {
+	display: flex;
+	gap: 8px;
+}
+
+.btn-cancel {
+	padding: 10px 24px;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+.btn-cancel:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 페이지 나누기 : 댓글 목록 아래 페이지 번호 [1] [2] [3] */
+.page-nav {
+	display: flex;
+	flex-wrap: wrap;           /* 페이지가 많으면 다음 줄로 내린다 */
+	justify-content: center;
+	gap: 6px;
+	margin-top: 20px;
+}
+
+.page-nav a {
+	min-width: 34px;
+	padding: 6px 10px;
+	text-align: center;
+	border: 1px solid #333333;
+	border-radius: 4px;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+.page-nav a:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 지금 보고 있는 페이지 */
+.page-nav a.on {
+	background-color: #e50914;
+	border-color: #e50914;
+	color: #ffffff;
+	font-weight: bold;
+}
+
+/* ---------- 내 정보 ---------- */
+/* 회원 정보 표 */
+.info-table {
+	width: 100%;
+	max-width: 500px;
+	border-collapse: collapse;
+	margin-bottom: 40px;
+}
+
+.info-table th,
+.info-table td {
+	padding: 12px 16px;
+	border-bottom: 1px solid #333333;
+	text-align: left;
+}
+
+.info-table th {
+	width: 120px;
+	color: #aaaaaa;
+	font-weight: normal;
+}
+
+/* 표 안의 작은 버튼 [닉네임 변경] : 댓글·공지 버튼과 같은 모양 */
+.btn-small {
+	margin-left: 10px;
+	padding: 4px 10px;
+	border: 1px solid #444444;
+	border-radius: 4px;
+	font-size: 12px;
+	color: #aaaaaa;
+}
+
+.btn-small:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 닉네임 변경·회원 탈퇴·전체 댓글 초기화 화면 : '지금 닉네임 : ○○', '탈퇴할 계정 : ○○', '지금 댓글·답글 ○개' 안내 */
+.now-info {
+	margin-bottom: 14px;
+	text-align: center;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+.now-info strong {
+	color: #ffffff;
+}
+
+/* 회원 탈퇴·전체 댓글 초기화 화면 : 지워지는 것 안내 상자 (빨간 테두리) */
+.warn-box {
+	margin-bottom: 16px;
+	padding: 14px 16px;
+	background-color: #2b2b2b;
+	border: 1px solid #e50914;
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.7;
+	color: #aaaaaa;
+}
+
+.warn-box strong {
+	color: #ff5a5a;
+}
+
+.warn-box ul {
+	margin-top: 6px;
+	padding-left: 18px;     /* 줄마다 붙는 점(•)이 상자 안에 보이게 */
+}
+
+/* 회원 탈퇴 화면 : 입력 안내의 '삭제하겠습니다'를 흰 글씨로 강조 */
+.form-box label strong {
+	color: #ffffff;
+}
+
+/* 내 정보 맨 아래 작은 '회원 탈퇴'(관리자는 '전체 댓글 초기화') 링크 (눈에 덜 띄게 회색 밑줄 글씨) */
+.withdraw-link {
+	margin-top: 40px;
+	text-align: right;
+	font-size: 13px;
+}
+
+.withdraw-link a {
+	color: #777777;
+	text-decoration: underline;
+}
+
+.withdraw-link a:hover {
+	color: #e50914;
+}
+
+/* 작은 제목 */
+.sub-title {
+	font-size: 18px;
+	margin-bottom: 16px;
+}
+
+/* 목록이 비었을 때 안내 문구 */
+.empty-msg {
+	padding: 30px 0;
+	text-align: center;
+	color: #888888;
+}
+
+/* 내가 쓴 댓글 목록 */
+.my-comment-list {
+	list-style: none;
+}
+
+.my-comment-list li {
+	padding: 16px;
+	margin-bottom: 12px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 8px;
+}
+
+.anime-link {
+	font-weight: bold;
+	color: #e50914;
+}
+
+.comment-content {
+	margin: 8px 0;
+	line-height: 1.6;
+	white-space: pre-line;     /* 댓글에 쓴 줄바꿈을 그대로 보여 준다 */
+	word-break: break-all;
+}
+
+.comment-info {
+	font-size: 12px;
+	color: #888888;
+}
+
+/* ---------- 공지 ---------- */
+/* 공지 목록 표 */
+.notice-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.notice-table th,
+.notice-table td {
+	padding: 12px 16px;
+	border-bottom: 1px solid #333333;
+	text-align: center;
+}
+
+.notice-table th {
+	background-color: #1e1e1e;
+	color: #aaaaaa;
+	font-weight: normal;
+}
+
+/* 제목 칸만 왼쪽 정렬 (긴 제목은 칸 안에서 줄을 바꾼다) */
+.notice-table .notice-title {
+	text-align: left;
+	word-break: break-all;
+}
+
+.notice-table a:hover {
+	color: #e50914;
+}
+
+/* 목록 제목 옆 '· 수정됨' */
+.notice-mod {
+	font-size: 12px;
+	color: #888888;
+}
+
+/* 공지 내용 화면 : 작성일 */
+.notice-info {
+	margin-bottom: 20px;
+	font-size: 13px;
+	color: #888888;
+}
+
+/* 제목(또는 [목록]·[뒤로 가기])은 왼쪽, 관리자 버튼은 오른쪽 (공지 화면, 애니 목록·상세 화면) */
+.notice-top,
+.anime-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.notice-top .page-title,
+.notice-top .btn-back,
+.anime-top .page-title,
+.anime-top .btn-back {
+	margin-bottom: 0;           /* 줄 아래 간격은 notice-top·anime-top이 준다 */
+}
+
+/* 관리자 버튼 [공지 작성] [수정] [삭제] [애니 등록] [정보 수정] : 댓글 버튼과 같은 모양 */
+.notice-btns a,
+.notice-btns button,
+.anime-btns a {
+	margin-left: 4px;
+	padding: 6px 12px;
+	background-color: transparent;
+	border: 1px solid #444444;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 13px;
+	color: #aaaaaa;
+	cursor: pointer;
+}
+
+.notice-btns a:hover,
+.notice-btns button:hover,
+.anime-btns a:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 공지 작성·수정, 애니 등록·수정 입력 화면 : 로그인 상자·공지 내용 상자와 같은 어두운 카드 */
+.notice-form,
+.anime-form {
+	padding: 28px;
+	background-color: #1e1e1e;
+	border: 1px solid #333333;
+	border-radius: 12px;
+}
+
+/* 입력칸 이름 (애니 입력 화면의 '장르'는 체크박스 묶음의 이름이라 label 대신 p.form-label로 썼다) */
+.notice-form label,
+.anime-form label,
+.anime-form .form-label {
+	display: block;
+	margin: 20px 0 8px;
+	font-size: 14px;
+	font-weight: bold;
+	color: #e5e5e5;
+}
+
+/* 첫 번째 칸(제목)은 카드 위쪽에 바로 붙인다 */
+.notice-form label:first-of-type,
+.anime-form label:first-of-type {
+	margin-top: 0;
+}
+
+/* 라벨 옆 '최대 100자' 같은 작은 안내 (공지 작성, 닉네임 변경 화면) */
+.form-hint {
+	margin-left: 6px;
+	font-size: 12px;
+	font-weight: normal;
+	color: #777777;
+}
+
+.notice-form input[type="text"],
+.notice-form textarea,
+.anime-form input[type="text"],
+.anime-form textarea {
+	width: 100%;
+	padding: 10px 14px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.notice-form textarea {
+	min-height: 260px;
+	resize: vertical;          /* 세로로만 늘릴 수 있게 */
+}
+
+.notice-form input[type="text"]:focus,
+.notice-form textarea:focus,
+.anime-form input[type="text"]:focus,
+.anime-form textarea:focus {
+	outline: none;
+	border-color: #e50914;     /* 입력 중인 칸은 빨간 테두리 */
+}
+
+/* [취소] [저장] 은 구분선 아래 오른쪽 */
+.notice-form .form-btns,
+.anime-form .form-btns {
+	justify-content: flex-end;
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid #333333;
+}
+
+.notice-form button,
+.anime-form button {
+	padding: 10px 24px;
+	background-color: #e50914;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.notice-form button:hover,
+.anime-form button:hover {
+	background-color: #b20710;
+}
+
+/* 공지 내용 화면 : 내용 상자 */
+.notice-content {
+	min-height: 200px;
+	padding: 20px;
+	background-color: #1e1e1e;
+	border: 1px solid #333333;
+	border-radius: 8px;
+	line-height: 1.7;
+	white-space: pre-line;     /* 공지에 쓴 줄바꿈을 그대로 보여 준다 */
+	word-break: break-all;
+}
+
+/* ===== 애니 정보 관리 (F-22, 관리자) ===== */
+/* 입력 화면 모양은 위의 공지 입력 화면과 같고, 등급 선택칸과 장르 체크박스만 더 있다 */
+
+/* 등급 선택칸 (검색 화면의 선택칸과 같은 모양) */
+.anime-form select {
+	padding: 10px 14px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.anime-form select:focus {
+	outline: none;
+	border-color: #e50914;     /* 고르는 중인 칸은 빨간 테두리 */
+}
+
+/* 줄거리 입력칸 (공지 내용칸보다 낮게) */
+.anime-form textarea {
+	min-height: 140px;
+	resize: vertical;          /* 세로로만 늘릴 수 있게 */
+}
+
+/* 장르 체크박스 11개 : 가로로 늘어놓고, 자리가 모자라면 다음 줄로 */
+.genre-checks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* 체크박스 하나와 장르 이름을 작은 상자로 묶는다 (위의 .anime-form label 모양을 덮어쓴다) */
+.anime-form .genre-checks label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 6px 12px;
+	background-color: #2b2b2b;
+	border: 1px solid #333333;
+	border-radius: 6px;
+	font-weight: normal;
+	cursor: pointer;
+}
+
+/* 체크 표시를 사이트 색(빨강)으로 */
+.genre-checks input {
+	accent-color: #e50914;
+}
+
+/* ===== 최애 애니 (F-24) ===== */
+/* 포스터 카드는 애니 목록과 같은 .poster, .anime-title을 쓰고 크기만 작게 한다 */
+
+/* 고르기 화면 안내 문구 '좋아하는 애니를 3~5개 골라 보세요' */
+.fav-guide {
+	margin-bottom: 20px;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+/* 작은 제목 옆 '2 / 5' (고른 개수) */
+.fav-count {
+	margin-left: 6px;
+	font-size: 14px;
+	font-weight: normal;
+	color: #e50914;
+}
+
+/* 작은 제목 안의 [최애 애니 고르기] 버튼 (내 정보 화면) : 제목처럼 굵게 하지 않는다 */
+.sub-title .btn-small {
+	font-weight: normal;
+	vertical-align: middle;
+}
+
+/* 작은 포스터 카드 : 한 칸 너비 120px, 자리가 모자라면 다음 줄로 */
+.fav-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, 120px);
+	gap: 18px 12px;
+	margin-bottom: 40px;
+}
+
+.fav-card {
+	display: block;
+}
+
+.fav-card .anime-title {
+	font-size: 13px;
+}
+
+.fav-card .anime-grade {
+	font-size: 12px;
+}
+
+/* 카드 아래 [추가] [빼기] 버튼 : 댓글 버튼과 같은 모양, 카드 너비에 꽉 차게 */
+.btn-fav {
+	width: 100%;
+	margin-top: 8px;
+	padding: 5px 0;
+	background-color: transparent;
+	border: 1px solid #444444;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 12px;
+	color: #aaaaaa;
+	cursor: pointer;
+}
+
+.btn-fav:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* 검색 결과에서 이미 고른 애니는 버튼 대신 '고름' */
+.fav-done {
+	margin-top: 8px;
+	padding: 5px 0;
+	text-align: center;
+	font-size: 12px;
+	color: #e50914;
+}
+
+/* ===== 추천 게시판 (F-25) ===== */
+/* 목록·내용·입력 화면은 공지 화면의 모양(notice-top, notice-table, notice-info, notice-content, notice-form)을 그대로 쓰고, 사진 부분만 더한다 */
+
+/* 내용 화면의 사진 : 화면 너비를 넘지 않게, 세로로 긴 사진은 높이 600px까지 */
+.recommend-photo {
+	margin-bottom: 20px;
+}
+
+.recommend-photo img {
+	max-width: 100%;
+	max-height: 600px;
+	border-radius: 8px;
+}
+
+/* 입력 화면의 사진 고르기 칸 */
+.notice-form input[type="file"] {
+	font-family: inherit;
+	font-size: 14px;
+	color: #aaaaaa;
+}
+
+/* 수정 화면 : 지금 사진(작게)과 '사진 삭제' 체크박스를 가로로 */
+.now-photo {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 8px;
+}
+
+.now-photo img {
+	width: 120px;
+	border-radius: 6px;
+}
+
+/* '사진 삭제' 체크박스 (위의 .notice-form label 모양을 덮어쓴다) */
+.notice-form .photo-delete {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-weight: normal;
+	cursor: pointer;
+}
+
+.photo-delete input {
+	accent-color: #e50914;
+}
+
+/* '새 사진을 고르면 …' 안내 */
+.photo-hint {
+	margin-bottom: 10px;
+	font-size: 12px;
+	color: #777777;
+}
+
+/* ---------- 알림 (F-26) ---------- */
+/* 상단 메뉴 '알림' 옆의 읽지 않은 알림 수 (빨간 동그라미) */
+.alarm-count {
+	display: inline-block;
+	min-width: 18px;
+	padding: 0 5px;
+	margin-left: 2px;
+	background-color: #e50914;
+	border-radius: 9px;
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+	color: #ffffff;
+}
+
+/* [모두 읽음] [읽은 알림 지우기]는 form 안에 있어서, form을 가로로 나란히 놓는다 */
+.notice-btns form {
+	display: inline;
+}
+
+/* 알림 목록 : 한 줄에 종류·문구·날짜 */
+.alarm-list {
+	list-style: none;
+}
+
+.alarm-list li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	margin-bottom: 8px;
+	background-color: #1e1e1e;
+	border: 1px solid #333333;
+	border-radius: 8px;
+	color: #888888;             /* 읽은 알림은 흐리게 */
+}
+
+/* 읽지 않은 알림 : 밝은 글자 + 왼쪽 빨간 줄 */
+.alarm-list li.unread {
+	background-color: #2b2b2b;
+	border-left: 4px solid #e50914;
+	color: #ffffff;
+}
+
+/* 알림 종류 '답글' '공지' */
+.alarm-type {
+	flex-shrink: 0;
+	padding: 2px 8px;
+	border: 1px solid #444444;
+	border-radius: 4px;
+	font-size: 12px;
+}
+
+/* 알림 문구 (남은 칸을 다 쓰고, 긴 문구는 줄을 바꾼다) */
+.alarm-msg {
+	flex: 1;
+	word-break: break-all;
+}
+
+.alarm-msg:hover {
+	color: #e50914;
+}
+
+/* 알림 날짜 */
+.alarm-date {
+	flex-shrink: 0;
+	font-size: 12px;
+	color: #777777;
+}
+
+/* ---------- 프로필 꾸미기 (F-27) ---------- */
+/* 프로필 카드 (내 정보 화면, 프로필 화면) : 위에 배너, 아래에 프로필 사진과 닉네임 */
+.profile-card {
+	margin-bottom: 12px;
+	background-color: #1e1e1e;
+	border: 1px solid #333333;
+	border-radius: 12px;
+	overflow: hidden;           /* 배너 모서리를 카드 모서리에 맞춰 둥글게 자른다 */
+}
+
+/* 배너 : 고른 색을 칠하고, 배너 사진이 있으면 그 위를 사진으로 덮는다 */
+.profile-banner {
+	position: relative;
+	height: 160px;
+}
+
+.banner-img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;          /* 사진 비율이 달라도 찌그러뜨리지 않고 잘라서 꽉 채운다 */
+}
+
+/* 배너 색 8개 (BannerColor.COLORS와 짝 : banner-값) */
+.banner-red    { background-color: #e50914; }
+.banner-orange { background-color: #f2711c; }
+.banner-yellow { background-color: #f2c037; }
+.banner-green  { background-color: #21a366; }
+.banner-blue   { background-color: #2f80ed; }
+.banner-navy   { background-color: #23395d; }
+.banner-purple { background-color: #8e44ad; }
+.banner-gray   { background-color: #555555; }
+
+/* 프로필 사진과 닉네임 : 사진이 배너 아래쪽에 반쯤 걸치게 위로 올린다 */
+.profile-body {
+	display: flex;
+	align-items: flex-end;
+	gap: 16px;
+	padding: 0 24px 20px;
+	margin-top: -48px;
+}
+
+/* 프로필 사진 (동그라미) : 포스터처럼 자리 표시 위에 사진을 겹쳐서 꽉 채운다 */
+.profile-photo {
+	position: relative;
+	z-index: 1;                 /* 배너보다 위에 보이게 */
+	flex-shrink: 0;
+	width: 96px;
+	height: 96px;
+	background-color: #2b2b2b;
+	border: 4px solid #1e1e1e;
+	border-radius: 50%;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.profile-photo img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 프로필 사진이 없을 때 보이는 'PHOTO' */
+.profile-photo-placeholder {
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	color: #777777;
+}
+
+.profile-name {
+	padding-bottom: 6px;
+	font-size: 22px;
+	font-weight: bold;
+	word-break: break-all;
+}
+
+/* 내 정보 화면 : 카드 아래 오른쪽의 [프로필 꾸미기] */
+.profile-edit {
+	margin-bottom: 28px;
+	text-align: right;
+}
+
+/* 작성자 이름 (댓글·답글, 추천 게시판) : 누르면 프로필 화면으로 간다 */
+.writer-link:hover {
+	color: #e50914;
+	text-decoration: underline;
+}
+
+/* 프로필 꾸미기 화면 : '배너 색' 제목 (위의 .notice-form label과 같은 모양) */
+.notice-form .form-label {
+	display: block;
+	margin: 20px 0 8px;
+	font-size: 14px;
+	font-weight: bold;
+	color: #e5e5e5;
+}
+
+/* 지금 프로필 사진은 동그랗게 작게 */
+.now-photo .now-profile {
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* 배너 색 8개 고르기 : 동그라미 색 + 이름을 가로로 나란히 */
+.color-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+}
+
+/* (위의 .notice-form label 모양을 덮어쓴다) */
+.notice-form .color-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-weight: normal;
+	cursor: pointer;
+}
+
+.color-item input {
+	accent-color: #e50914;
+}
+
+.color-dot {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 1px solid #444444;
+	border-radius: 50%;
+}

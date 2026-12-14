@@ -1,0 +1,16 @@
+package kr.ac.kopo.controller;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+/**
+ * 회원가입 화면 보여 주기
+ */
+public class MemberJoinFormController implements Controller {
+
+	@Override
+	public String handleRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+		return "/member/joinForm.jsp";
+	}
+}

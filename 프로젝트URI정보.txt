@@ -1,0 +1,50 @@
+기능				URI						Controller												JSP
+회원가입폼			/member/joinForm.do		kr.ac.kopo.controller.MemberJoinFormController			/member/joinForm.jsp
+회원가입			/member/join.do			kr.ac.kopo.controller.MemberJoinController				/member/join.jsp
+로그인폼			/member/loginForm.do	kr.ac.kopo.controller.MemberLoginFormController			/member/loginForm.jsp
+로그인				/member/login.do		kr.ac.kopo.controller.MemberLoginController				/member/login.jsp
+로그아웃			/member/logout.do		kr.ac.kopo.controller.MemberLogoutController			redirect:/ (메인)
+내정보				/member/myInfo.do		kr.ac.kopo.controller.MemberMyInfoController			/member/myInfo.jsp
+닉네임변경폼			/member/nicknameForm.do	kr.ac.kopo.controller.MemberNicknameFormController		/member/nicknameForm.jsp (7일 안에 바꾼 적이 있으면 /member/nickname.jsp) - 로그인
+닉네임변경			/member/nickname.do		kr.ac.kopo.controller.MemberNicknameController			/member/nickname.jsp (입력 오류면 /member/nicknameForm.jsp) - 로그인
+회원탈퇴폼			/member/withdrawForm.do	kr.ac.kopo.controller.MemberWithdrawFormController		/member/withdrawForm.jsp (관리자면 /member/withdraw.jsp) - 로그인, 일반 회원만
+회원탈퇴			/member/withdraw.do		kr.ac.kopo.controller.MemberWithdrawController			/member/withdraw.jsp (문구가 틀리면 /member/withdrawForm.jsp) - 로그인, 일반 회원만
+애니목록			/anime/list.do			kr.ac.kopo.controller.AnimeListController				/anime/list.jsp
+애니검색·필터		/anime/list.do?keyword=&genre=&grade=	kr.ac.kopo.controller.AnimeListController	/anime/list.jsp
+애니상세·댓글목록	/anime/detail.do?no=	kr.ac.kopo.controller.AnimeDetailController				/anime/detail.jsp (없는 번호면 /anime/notFound.jsp, &page=댓글 페이지 번호 : 오래된 원댓글부터 10개씩 묶고 가장 최근이 1페이지, 없으면 1페이지)
+애니등록폼			/anime/writeForm.do		kr.ac.kopo.controller.AnimeWriteFormController			/anime/writeForm.jsp (관리자가 아니면 /anime/result.jsp) - 로그인, 관리자만
+애니등록			/anime/write.do			kr.ac.kopo.controller.AnimeWriteController				redirect:/anime/detail.do?no=새번호 (관리자가 아니면 /anime/result.jsp, 입력 오류면 /anime/writeError.jsp) - 로그인, 관리자만
+애니수정폼			/anime/updateForm.do?no=	kr.ac.kopo.controller.AnimeUpdateFormController		/anime/writeForm.jsp (관리자가 아니면 /anime/result.jsp, 없는 번호면 /anime/notFound.jsp) - 로그인, 관리자만
+애니수정			/anime/update.do		kr.ac.kopo.controller.AnimeUpdateController				redirect:/anime/detail.do?no= (관리자가 아니면 /anime/result.jsp, 입력 오류면 /anime/writeError.jsp, 없는 번호면 /anime/notFound.jsp) - 로그인, 관리자만
+댓글작성			/comment/write.do		kr.ac.kopo.controller.CommentWriteController			redirect:/anime/detail.do?no= (내용 오류·금지어·작성 제한(3개, 10초)이면 /comment/writeError.jsp) - 로그인 필요
+댓글수정폼			/comment/updateForm.do?no=&animeNo=&page=	kr.ac.kopo.controller.CommentUpdateFormController	/comment/updateForm.jsp (없거나 권한 없으면 /comment/result.jsp) - 로그인, 작성자만
+댓글수정			/comment/update.do		kr.ac.kopo.controller.CommentUpdateController			redirect:/anime/detail.do?no=&page=#comment번호 (없거나 권한 없으면 /comment/result.jsp, 내용 오류·금지어면 /comment/writeError.jsp) - 로그인, 작성자만
+댓글삭제			/comment/delete.do?no=&animeNo=&page=	kr.ac.kopo.controller.CommentDeleteController		redirect:/anime/detail.do?no=&page=#comments (없거나 권한 없으면 /comment/result.jsp) - 로그인, 작성자 또는 관리자
+답글작성			/comment/reply.do		kr.ac.kopo.controller.CommentReplyController			redirect:/anime/detail.do?no=#comment원댓글번호 (1페이지 : 답글이 달린 댓글이 맨 위로 올라간다, 원댓글이 없거나 답글이면 /comment/result.jsp, 내용 오류·금지어·작성 제한(10초)이면 /comment/writeError.jsp) - 로그인, 원댓글에만
+좋아요/싫어요		/comment/like.do?no=&type=L|D&animeNo=&page=	kr.ac.kopo.controller.CommentLikeController	redirect:/anime/detail.do?no=&page=#comment번호 (잘못된 요청·없는 댓글이면 /comment/result.jsp) - 로그인
+전체댓글초기화폼	/comment/resetForm.do	kr.ac.kopo.controller.CommentResetFormController		/comment/resetForm.jsp (관리자가 아니면 /comment/reset.jsp) - 로그인, 관리자만
+전체댓글초기화		/comment/reset.do		kr.ac.kopo.controller.CommentResetController			/comment/reset.jsp (완료 → 알림 후 애니 목록, 지울 댓글이 없거나 관리자가 아니면 알림 후 내 정보) - 로그인, 관리자만
+공지목록			/notice/list.do			kr.ac.kopo.controller.NoticeListController				/notice/list.jsp
+공지보기			/notice/detail.do?no=	kr.ac.kopo.controller.NoticeDetailController			/notice/detail.jsp (없는 번호면 redirect:/notice/list.do)
+공지작성폼			/notice/writeForm.do	kr.ac.kopo.controller.NoticeWriteFormController			/notice/writeForm.jsp (관리자가 아니면 /notice/result.jsp) - 로그인, 관리자만
+공지작성			/notice/write.do		kr.ac.kopo.controller.NoticeWriteController				redirect:/notice/list.do (관리자가 아니면 /notice/result.jsp, 입력 오류면 /notice/writeError.jsp) - 로그인, 관리자만
+공지수정폼			/notice/updateForm.do?no=	kr.ac.kopo.controller.NoticeUpdateFormController	/notice/writeForm.jsp (관리자가 아니면 /notice/result.jsp, 없는 번호면 redirect:/notice/list.do) - 로그인, 관리자만
+공지수정			/notice/update.do		kr.ac.kopo.controller.NoticeUpdateController			redirect:/notice/detail.do?no= (관리자가 아니면 /notice/result.jsp, 입력 오류면 /notice/writeError.jsp, 없는 번호면 redirect:/notice/list.do) - 로그인, 관리자만
+공지삭제			/notice/delete.do?no=	kr.ac.kopo.controller.NoticeDeleteController			redirect:/notice/list.do (관리자가 아니면 /notice/result.jsp) - 로그인, 관리자만
+최애애니고르기폼	/favorite/form.do?keyword=	kr.ac.kopo.controller.FavoriteFormController		/favorite/form.jsp (keyword가 있으면 검색 결과도 보여 준다) - 로그인
+최애애니추가		/favorite/add.do		kr.ac.kopo.controller.FavoriteAddController			redirect:/favorite/form.do?keyword= (없는 애니·이미 고른 애니·5개를 넘으면 /favorite/result.jsp) - 로그인
+최애애니빼기		/favorite/delete.do		kr.ac.kopo.controller.FavoriteDeleteController		redirect:/favorite/form.do?keyword= - 로그인
+추천목록			/recommend/list.do?page=	kr.ac.kopo.controller.RecommendListController			/recommend/list.jsp (최신 글부터 10개씩, page가 없으면 1페이지)
+추천글보기			/recommend/detail.do?no=&page=	kr.ac.kopo.controller.RecommendDetailController		/recommend/detail.jsp (없는 번호면 /recommend/result.jsp)
+추천글작성폼		/recommend/writeForm.do	kr.ac.kopo.controller.RecommendWriteFormController		/recommend/writeForm.jsp - 로그인
+추천글작성			/recommend/write.do		kr.ac.kopo.controller.RecommendWriteController			redirect:/recommend/list.do (multipart 사진 포함, 입력 오류·금지어·사진 오류면 /recommend/writeError.jsp) - 로그인
+추천글수정폼		/recommend/updateForm.do?no=	kr.ac.kopo.controller.RecommendUpdateFormController	/recommend/writeForm.jsp (없거나 권한 없으면 /recommend/result.jsp) - 로그인, 작성자 또는 관리자
+추천글수정			/recommend/update.do	kr.ac.kopo.controller.RecommendUpdateController			redirect:/recommend/detail.do?no= (multipart 사진 포함, 없거나 권한 없으면 /recommend/result.jsp, 입력 오류면 /recommend/writeError.jsp) - 로그인, 작성자 또는 관리자
+추천글삭제			/recommend/delete.do?no=	kr.ac.kopo.controller.RecommendDeleteController		redirect:/recommend/list.do (권한 없으면 /recommend/result.jsp) - 로그인, 작성자 또는 관리자
+알림목록			/alarm/list.do			kr.ac.kopo.controller.AlarmListController				/alarm/list.jsp (최신 알림부터, 읽지 않은 알림 강조) - 로그인
+알림읽기			/alarm/read.do?no=		kr.ac.kopo.controller.AlarmReadController				redirect:알림에 저장한 주소 (답글이 달린 애니 상세 또는 공지 내용, 없거나 남의 알림이면 redirect:/alarm/list.do) - 로그인
+알림모두읽음		/alarm/readAll.do		kr.ac.kopo.controller.AlarmReadAllController			redirect:/alarm/list.do (post) - 로그인
+읽은알림지우기		/alarm/deleteRead.do	kr.ac.kopo.controller.AlarmDeleteReadController			redirect:/alarm/list.do (post, 확인 창) - 로그인
+프로필보기			/member/profile.do?nickname=	kr.ac.kopo.controller.MemberProfileController		/member/profile.jsp (작성자 이름을 누르면, 없는 회원·관리자면 /member/profileError.jsp)
+프로필꾸미기폼		/member/profileEditForm.do	kr.ac.kopo.controller.MemberProfileEditFormController	/member/profileEditForm.jsp - 로그인
+프로필꾸미기		/member/profileEdit.do	kr.ac.kopo.controller.MemberProfileEditController		redirect:/member/myInfo.do (multipart 사진 두 장, 사진 오류·배너 색 오류면 /member/profileError.jsp) - 로그인

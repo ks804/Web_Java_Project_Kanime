@@ -1,0 +1,106 @@
+@charset "UTF-8";
+
+/* =====================================================
+   Kanime 공통 배치 (수업 layout.css처럼 header · section · footer)
+   모든 화면은 <header>상단 메뉴</header> <section>본문</section> <footer>푸터</footer> 순서다
+   색은 기존 Kanime 사이트와 같게 맞췄다
+     배경 #141414 / 카드 #2b2b2b / 테두리 #333333
+     보조 글자 #aaaaaa / 강조(빨강) #e50914
+   화면마다 다른 꾸밈(폼, 목록, 상세, 댓글)은 kanime.css에 있다
+   ===================================================== */
+
+/* ---------- 기본 ---------- */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background-color: #141414;
+	color: #ffffff;
+	font-family: 'Malgun Gothic', sans-serif;
+	font-size: 15px;
+}
+
+a {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+/* ---------- header : 상단 메뉴 (include/topMenu.jsp) ---------- */
+header {
+	background-color: #000000;
+	border-bottom: 1px solid #333333;
+}
+
+.header-inner {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 15px 20px;
+	display: flex;          /* 로고, 메뉴, 로그인 메뉴를 가로 한 줄로 */
+	align-items: center;
+}
+
+.logo {
+	font-size: 28px;
+	font-weight: bold;
+	color: #e50914;
+	margin-right: 40px;
+}
+
+.menu a {
+	margin-right: 20px;
+	color: #aaaaaa;
+}
+
+.menu a:hover {
+	color: #ffffff;
+}
+
+.login-menu {
+	margin-left: auto;      /* 오른쪽 끝으로 보낸다 */
+}
+
+/* 로그인한 사람 이름 ('닉네임님', 관리자는 '관리자님') */
+.login-name {
+	margin-right: 4px;
+	font-size: 14px;
+	color: #ffffff;
+}
+
+.login-menu a,
+.login-menu button {
+	margin-left: 8px;
+	padding: 6px 12px;
+	background-color: transparent;
+	border: 1px solid #333333;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 13px;
+	color: #aaaaaa;
+	cursor: pointer;
+}
+
+.login-menu a:hover,
+.login-menu button:hover {
+	color: #ffffff;
+	border-color: #e50914;
+}
+
+/* ---------- section : 화면마다 바뀌는 본문 ---------- */
+section {
+	max-width: 1100px;
+	min-height: 600px;
+	margin: 0 auto;
+	padding: 30px 20px;
+}
+
+/* ---------- footer : 푸터 (include/footer.jsp) ---------- */
+footer {
+	border-top: 1px solid #333333;
+	padding: 20px;
+	text-align: center;
+	font-size: 13px;
+	color: #888888;
+}
